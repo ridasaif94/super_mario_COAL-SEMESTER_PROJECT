@@ -8,7 +8,7 @@ EL2003 COAL semester project - 16-bit x86 (NASM), VGA Mode 13h, DOSBox.
 |-|-|-|
 |Hamna Shehzadi|25F-0536|1-5|
 |Azka Shahid|25F-0610|<br />|
-|Rida Saif|25F-0751||
+|Rida Saif|25F-0751|5-10|
 
 ## Build and run (inside DOSBox, from the project folder)
 
