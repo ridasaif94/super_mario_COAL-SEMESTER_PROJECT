@@ -22,10 +22,10 @@
 
         jmp     Main                    ; skip over the procedures
 
-%include "constants.inc"
+%include "const.inc"
 %include "video.inc"
 %include "level.inc"
-%include "interrupts.inc"
+%include "intrupt.inc"
 %include "hero.inc"
 %include "enemies.inc"
 %include "score.inc"
