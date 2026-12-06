@@ -5,8 +5,8 @@
 ; A 16-bit side-scrolling platform game for DOSBox, written in x86
 ; assembly (NASM), VGA Mode 13h, own keyboard and timer interrupts.
 ;
-; Build   : nasm -f bin mario.asm -o MARIO.COM        (see build.bat)
-; Run     : MARIO        (inside DOSBox )
+; Build   : nasm -f bin src/mario.asm -o MARIO.COM        (see build.bat)
+; Run     : MARIO        (inside DOSBox 0.74-3 or later)
 ;
 ; File map (everything is %included into this one file):
 ;   constants.inc  named numbers            video.inc    graphics + text
@@ -16,7 +16,9 @@
 ;   interrupts.inc keyboard + timer         score.inc    score and HUD
 ;   states.inc     states, screens, win/lose/restart
 ;=====================================================================
-        [org 0x0100]                    ; .COM: one segment, entry at 100h
+        cpu     186                     ; PUSHA / POPA / shifts by constants
+        bits    16
+        org     100h                    ; .COM: one segment, entry at 100h
 
         jmp     Main                    ; skip over the procedures
 
@@ -28,6 +30,7 @@
 %include "enemies.inc"
 %include "score.inc"
 %include "states.inc"
+%include "sound.inc"
 
 ;---------------------------------------------------------------------
 ; ReserveMemory
@@ -77,6 +80,7 @@ MainLoop:
         mov     [frame_ticks],ax        ; ticks since the previous frame
         mov     [last_tick],bx
         call    SnapshotKeys
+        call    UpdateSound
         mov     bl,[game_state]
         cmp     bl,ST_EXIT
         je      .leave
@@ -110,6 +114,7 @@ Main:
         mov     byte [game_state],ST_TITLE
         call    MainLoop
         ; ---- clean exit: undo everything we changed
+        call    StopSound
         call    RestoreInterrupts
         push    word 3
         call    SetVideoMode            ; back to text mode

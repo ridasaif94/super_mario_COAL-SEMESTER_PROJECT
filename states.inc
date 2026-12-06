@@ -256,6 +256,10 @@ DrawGameFrame:
 ; Changes : none
 ;---------------------------------------------------------------------
 StartWin:
+        push    word 3500               ; sound: level clear
+        push    word 30
+        push    word -90
+        call    PlaySound
         pusha
         mov     ax,[mario_y]
         dec     ax

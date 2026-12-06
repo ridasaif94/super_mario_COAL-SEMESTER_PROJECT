@@ -262,6 +262,10 @@ HeroJumpGravity:
         mov     word [mario_vy],JUMP_VEL
         mov     byte [mario_ground],0
         mov     byte [jump_lock],1
+        push    word 3000               ; sound: jump
+        push    word 6
+        push    word -250
+        call    PlaySound
 .gravity:
         mov     ax,[mario_vy]
         add     ax,GRAVITY
@@ -446,6 +450,10 @@ HitBlock:
         push    word TILE_SKY
         call    SetTile
         push    word BRICK_PTS
+        push    word 9000               ; sound: brick
+        push    word 5
+        push    word 900
+        call    PlaySound
         call    AddScore
 .done:
         popa
@@ -565,6 +573,10 @@ HurtHero:
         mov     byte [mario_form],0     ; Super -> Small, feet stay fixed
         mov     byte [mario_hp],1
         mov     word [mario_invuln],INVULN_FRAMES
+        push    word 3000               ; sound: hurt
+        push    word 10
+        push    word 400
+        call    PlaySound
         jmp     short .done
 .die:
         push    word DEATH_HOP
@@ -591,6 +603,10 @@ StartDeath:
         mov     word [state_timer],0
         mov     ax,[bp+4]
         mov     [death_kind],al
+        push    word 3000               ; sound: death
+        push    word 30
+        push    word 300
+        call    PlaySound
         mov     word [mario_vx],0
         mov     byte [mario_hp],0
         mov     word [mario_invuln],0

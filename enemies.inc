@@ -324,6 +324,10 @@ UpdateEntities:
 ; Changes : none
 ;---------------------------------------------------------------------
 StompEntity:
+        push    word 5000               ; sound: stomp
+        push    word 4
+        push    word 500
+        call    PlaySound
         push    bp
         mov     bp,sp
         pusha
@@ -372,6 +376,10 @@ StompEntity:
 ; Changes : none
 ;---------------------------------------------------------------------
 KickShell:
+        push    word 2000               ; sound: kick
+        push    word 3
+        push    word 0
+        call    PlaySound
         push    bp
         mov     bp,sp
         pusha
@@ -463,6 +471,10 @@ HeroVsEntity:
         jmp     short .done
 .mushroom:
         push    word MUSH_PTS
+        push    word 4000               ; sound: power-up
+        push    word 12
+        push    word -250
+        call    PlaySound
         call    AddScore
         cmp     byte [mario_form],0
         jne     .removeMush             ; already Super: points only

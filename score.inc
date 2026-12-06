@@ -54,6 +54,10 @@ AddLife:
 ; Changes : none
 ;---------------------------------------------------------------------
 AddCoin:
+        push    word 900               ; sound: coin
+        push    word 4
+        push    word -150
+        call    PlaySound
         push    word COIN_PTS
         call    AddScore
         inc     word [coins]
