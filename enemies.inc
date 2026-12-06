@@ -150,6 +150,13 @@ UpdateEntity:
 .far10:
         mov     ax,[bx+E_X]
         sub     ax,[camera_x]           ; AX = screen x (signed)
+        ; power-up is removed once it is fully off the left edge (5.9)
+        cmp     byte [bx+E_TYPE], T_MUSH
+        jne     .notLeftItem
+        cmp     ax, -TILE_SIZE
+        jg      .notLeftItem
+        jmp     near .remove
+.notLeftItem:
         cmp     ax,-3*TILE_SIZE
         jge     .far9                   ; long jump: inverted test + near jump
         jmp     near .remove  ; far left of the screen
