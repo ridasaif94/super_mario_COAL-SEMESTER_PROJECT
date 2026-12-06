@@ -679,6 +679,33 @@ StateGameOver:
         push    word 6
         push    word COL_YELLOW
         call    DrawNumber
+        ; ---- coins and time left (Figure 11) ----
+        push    word 96
+        push    word 132
+        push    word txt_coins
+        push    word COL_YELLOW
+        push    word 1
+        call    DrawText
+        push    word 144
+        push    word 132
+        push    word [coins]
+        push    word 0
+        push    word 2
+        push    word COL_YELLOW
+        call    DrawNumber
+        push    word 176
+        push    word 132
+        push    word txt_time
+        push    word COL_YELLOW
+        push    word 1
+        call    DrawText
+        push    word 216
+        push    word 132
+        push    word [time_left]
+        push    word 0
+        push    word 3
+        push    word COL_YELLOW
+        call    DrawNumber
         push    word 150
         push    word txt_enter
         push    word COL_WHITE
