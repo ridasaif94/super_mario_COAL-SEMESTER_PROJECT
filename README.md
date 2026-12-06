@@ -13,9 +13,10 @@ EL2003 COAL semester project - 16-bit x86 (NASM), VGA Mode 13h, DOSBox.
 
 ## Build and run (inside DOSBox, from the project folder)
 
-&#x20;   build.bat
-
-    MARIO
+```
+build.bat
+MARIO
+```
 
 
 
