@@ -101,6 +101,7 @@ palette_table:
         db      42, 44, 26,  8          ; Goomba brown
         db      43, 63, 52,  4          ; gold
         db      44, 46, 32,  0          ; dark gold
+        db      45,  4, 44, 44          ; teal
         db      0FFh                    ; end of table
 
 ; ---- Heart icons for the HUD: 8 x 8 bitmaps, one byte per row ---------------
