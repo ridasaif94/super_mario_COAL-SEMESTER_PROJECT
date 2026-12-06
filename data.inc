@@ -126,8 +126,8 @@ txt_marker      db      ">",0
 txt_help        db      "UP/DOWN + ENTER",0
 ; ---- Team details shown on the title screen: EDIT THESE THREE LINES ---------
 txt_team1       db      "RIDA          25F-0751",0
-txt_team2       db      "MEMBER 2      25F-0000",0
-txt_team3       db      "MEMBER 3      25F-0000",0
+txt_team2       db      "HAMNA         25F-0536",0
+txt_team3       db      "AZKA          25F-0610",0
 txt_paused      db      "PAUSED",0
 txt_resume      db      "P = RESUME  ESC = TITLE",0
 txt_lifelost    db      "WORLD 1-1",0
