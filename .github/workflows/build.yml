@@ -1,0 +1,28 @@
+name: Build MARIO.COM
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install NASM
+        run: sudo apt-get update && sudo apt-get install -y nasm
+
+      - name: Assemble mario.asm into MARIO.COM
+        run: |
+          # works whether the files are in the main folder or in src/
+          DIR=$(dirname "$(find . -iname mario.asm | head -n 1)")
+          nasm -f bin -I "$DIR/" "$DIR/mario.asm" -o MARIO.COM
+          ls -l MARIO.COM
+
+      - name: Save MARIO.COM so it can be downloaded
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARIO.COM
+          path: MARIO.COM
