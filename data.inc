@@ -141,7 +141,7 @@ txt_bonus       db      "TIME BONUS",0
 txt_nomem       db      "Not enough memory.",13,10,"$"
 
 ; ---- Level maps -------------------------------------------------------------
-%include "leveldata.inc"
+%include "lvlData.inc"
 level_work      times MAP_BYTES db 0    ; the working copy (bricks/coins change)
 
 ; ---- Entity tables ----------------------------------------------------------
