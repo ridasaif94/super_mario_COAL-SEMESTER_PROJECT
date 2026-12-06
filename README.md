@@ -1,5 +1,6 @@
 # Super Mario Engine
 ![Build](https://github.com/ridasaif94/super_mario_COAL-SEMESTER_PROJECT/actions/workflows/build.yml/badge.svg)
+
 EL2003 COAL semester project - 16-bit x86 (NASM), VGA Mode 13h, DOSBox.
 
 ## Team
@@ -13,6 +14,7 @@ EL2003 COAL semester project - 16-bit x86 (NASM), VGA Mode 13h, DOSBox.
 ## Build and run (inside DOSBox, from the project folder)
 
 &#x20;   build.bat
+
     MARIO
 
 
